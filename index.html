@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="Agl7HpTbAQxSuRtDWH9uQ6lZcu0frg0l3MYdQelAmHI" />
+    <title>ZAYNEXA GAME</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="ZAYNEXA GAME is an independent mobile game studio creating premium neon action and puzzle experiences." />
+    <meta property="og:title" content="ZAYNEXA BLOCKS">
+    <meta property="og:image" content="hero.jpg">
+    <meta property="og:description" content="Neon merge puzzle experience">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+
+    <style>
+        /* =========================
+     PAGE BACKGROUND (ZX tones)
+     ========================= */
+        body {
+            background:
+                radial-gradient(circle at 18% 28%, rgba(0, 207, 255, 0.16), transparent 42%),
+                radial-gradient(circle at 82% 58%, rgba(255, 59, 59, 0.14), transparent 44%),
+                radial-gradient(circle at 50% 86%, rgba(107, 78, 255, 0.12), transparent 48%),
+                #05060c;
+            overflow-x: hidden;
+        }
+
+        /* Background layer */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        #stars {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .glow {
+            position: absolute;
+            width: 760px;
+            height: 760px;
+            border-radius: 999px;
+            filter: blur(180px);
+            opacity: .60;
+            animation: glowPulse 6.5s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        .glow-left {
+            left: -260px;
+            top: 40px;
+            background: radial-gradient(circle at 30% 30%, var(--blue), transparent 60%);
+        }
+
+        .glow-right {
+            right: -260px;
+            top: 180px;
+            background: radial-gradient(circle at 70% 30%, var(--red), transparent 60%);
+        }
+
+        /* Parallax glow (mouse) */
+        .glow-parallax {
+            position: absolute;
+            inset: -120px;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 35% 30%, rgba(0, 207, 255, .18), transparent 55%),
+                radial-gradient(circle at 70% 60%, rgba(255, 59, 59, .15), transparent 58%),
+                radial-gradient(circle at 55% 85%, rgba(107, 78, 255, .12), transparent 60%);
+            filter: blur(22px);
+            opacity: .65;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+        }
+
+        @keyframes glowPulse {
+            from {
+                opacity: .48;
+                transform: translateY(0)
+            }
+
+            to {
+                opacity: .70;
+                transform: translateY(18px)
+            }
+        }
+
+        /* =========================
+     HEADER upgrades (no inline)
+     ========================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(to bottom, rgba(11, 13, 18, .78), rgba(11, 13, 18, .42));
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+        }
+
+        .brand-mark {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(0, 207, 255, .16), rgba(255, 59, 59, .14));
+            border: 1px solid rgba(255, 255, 255, .12);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, .45);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .brand-mark::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            /* inner frame */
+        }
+
+        .brand-mark img {
+            height: 22px;
+            width: auto;
+            filter: drop-shadow(0 0 16px rgba(0, 207, 255, .22)) drop-shadow(0 0 16px rgba(255, 59, 59, .16));
+        }
+
+        .brand-text {
+            font-weight: 800;
+            letter-spacing: .16em;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 18px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 14px;
+        }
+
+        .nav a {
+            padding: 8px 10px;
+            border-radius: 10px;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, .06);
+            color: rgba(255, 255, 255, .92);
+        }
+
+        /* Language dropdown */
+        .lang {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .lang-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .72);
+        }
+
+        .lang select {
+            background: transparent;
+            color: rgba(255, 255, 255, .92);
+            border: none;
+            outline: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .lang option {
+            color: #0b0d12;
+        }
+
+        /* Mobile */
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .04);
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            margin: 4px auto;
+            background: rgba(255, 255, 255, .86);
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            padding: 10px 0 16px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 10px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, .72);
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255, 255, 255, .06);
+            color: rgba(255, 255, 255, .92);
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        @media (max-width: 860px) {
+            .nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+        }
+
+        /* =========================
+     HERO (the heart)
+     ========================= */
+        .hero {
+            padding: 74px 0 26px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .kicker {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            color: rgba(255, 255, 255, .72);
+            font-size: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot.blue {
+            background: var(--blue);
+            box-shadow: 0 0 16px rgba(0, 207, 255, .55);
+        }
+
+        .dot.red {
+            background: var(--red);
+            box-shadow: 0 0 16px rgba(255, 59, 59, .55);
+        }
+
+        /* HERO Play buttons (mini) */
+        .play-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .04);
+            text-decoration: none;
+            color: rgba(255, 255, 255, .86);
+            font-size: 12px;
+            transition: transform .18s ease, background .18s ease, border-color .18s ease;
+        }
+
+        .play-mini:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, .06);
+            border-color: rgba(255, 255, 255, .18);
+        }
+
+        .play-mini .pm-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            box-shadow: 0 0 16px rgba(255, 255, 255, .25);
+        }
+
+        .pm-dot.blue {
+            background: rgba(0, 207, 255, .95);
+            box-shadow: 0 0 18px rgba(0, 207, 255, .45);
+        }
+
+        .pm-dot.red {
+            background: rgba(255, 59, 59, .95);
+            box-shadow: 0 0 18px rgba(255, 59, 59, .40);
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 4.6vw, 56px);
+            line-height: 1.06;
+            margin: 0 0 12px;
+        }
+
+        .grad {
+            background: linear-gradient(90deg, var(--blue), var(--violet), var(--red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            margin: 0 0 22px;
+            max-width: 60ch;
+            color: rgba(255, 255, 255, .70);
+            line-height: 1.65;
+            font-size: 15px;
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        /* Right card */
+        .hero-card {
+            position: relative;
+            border-radius: 26px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background:
+                radial-gradient(circle at 30% 20%, rgba(0, 207, 255, .14), transparent 55%),
+                radial-gradient(circle at 70% 40%, rgba(255, 59, 59, .14), transparent 55%),
+                rgba(255, 255, 255, .02);
+            box-shadow: 0 26px 100px rgba(0, 0, 0, .58);
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            pointer-events: none;
+        }
+
+        .hero-logo {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            display: block;
+            filter: drop-shadow(0 0 22px rgba(0, 207, 255, .22)) drop-shadow(0 0 22px rgba(255, 59, 59, .16));
+            animation: logoFloat 5.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoFloat {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        .mini-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .mini {
+            flex: 1;
+            border-radius: 18px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .mini-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .14em;
+            padding: 6px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .mini-badge.blue {
+            background: rgba(0, 207, 255, .10);
+            border: 1px solid rgba(0, 207, 255, .26);
+            color: rgba(0, 207, 255, .95);
+        }
+
+        .mini-badge.red {
+            background: rgba(255, 59, 59, .10);
+            border: 1px solid rgba(255, 59, 59, .26);
+            color: rgba(255, 59, 59, .95);
+        }
+
+        .mini-text {
+            color: rgba(255, 255, 255, .70);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .meta-card {
+            border-radius: 18px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .meta-title {
+            color: rgba(255, 255, 255, .65);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .meta-value {
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meta {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+     SECTIONS
+     ========================= */
+        .section {
+            padding: 54px 0;
+        }
+
+        .section-head h2 {
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        .section-head p {
+            margin: 0 0 18px;
+            color: rgba(255, 255, 255, .68);
+            max-width: 72ch;
+            line-height: 1.6;
+        }
+
+        /* Game cards (Featured games) */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            border-radius: 22px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            box-shadow: 0 12px 50px rgba(0, 0, 0, .35);
+            overflow: hidden;
+        }
+
+        .card-top {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .12);
+            color: rgba(255, 255, 255, .70);
+        }
+
+        .tag.outline {
+            background: transparent;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin: 0 0 12px;
+            color: rgba(255, 255, 255, .68);
+            line-height: 1.6;
+        }
+
+        .card-media {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .02);
+            margin-bottom: 12px;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform .25s ease;
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.03);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Google Play badge button */
+        .gp-badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .04);
+            padding: 8px 10px;
+            transition: transform .18s ease, background .18s ease, border-color .18s ease;
+            text-decoration: none;
+        }
+
+        .gp-badge:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, .06);
+            border-color: rgba(255, 255, 255, .18);
+        }
+
+        .gp-badge img {
+            height: 34px;
+            width: auto;
+            display: block;
+        }
+
+        @media (max-width: 980px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card-media img {
+                height: 210px;
+            }
+        }
+
+        /* Philosophy */
+        .philosophy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ph-box {
+            border-radius: 22px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 12px 0 10px;
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        .chip.blue {
+            background: rgba(0, 207, 255, .08);
+            border-color: rgba(0, 207, 255, .22);
+            color: rgba(0, 207, 255, .92);
+        }
+
+        .chip.red {
+            background: rgba(255, 59, 59, .08);
+            border-color: rgba(255, 59, 59, .22);
+            color: rgba(255, 59, 59, .92);
+        }
+
+        @media (max-width: 900px) {
+            .philosophy {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Contact strip */
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        .contact-card {
+            border-radius: 22px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .contact-title {
+            color: rgba(255, 255, 255, .65);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .contact-link {
+            font-weight: 800;
+            letter-spacing: .02em;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .social {
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .02);
+        }
+
+        .social:hover {
+            background: rgba(255, 255, 255, .06);
+        }
+
+        @media (max-width: 900px) {
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 22px 0;
+            background: rgba(0, 0, 0, .18);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .muted {
+            color: rgba(255, 255, 255, .65);
+        }
+
+        /* =========================
+     SCROLL FADE
+     ========================= */
+        .fade {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Shooting star (rare) */
+        .shooting {
+            position: fixed;
+            top: -20vh;
+            left: -20vw;
+            width: 260px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+            opacity: 0;
+            transform: rotate(18deg) translate3d(0, 0, 0);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, .35));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shooting.go {
+            animation: shoot 1.15s ease-out forwards;
+        }
+
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: translate3d(-10vw, -10vh, 0) rotate(18deg);
+            }
+
+            10% {
+                opacity: .9;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(130vw, 100vh, 0) rotate(18deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .fade {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .glow,
+            .hero-logo {
+                animation: none !important;
+            }
+
+            .shooting {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background FX -->
+    <div class="bg" aria-hidden="true">
+        <canvas id="stars"></canvas>
+        <div class="glow-parallax" id="glowParallax"></div>
+        <div class="glow glow-left"></div>
+        <div class="glow glow-right"></div>
+    </div>
+
+    <!-- Shooting star -->
+    <div class="shooting" id="shootingStar" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Zaynexa Game Home">
+                <span class="brand-mark">
+                    <img src="assets/img/studio/logo.png" alt="Zaynexa Game" />
+                </span>
+                <span class="brand-text">ZAYNEXA GAME</span>
+            </a>
+
+            <div class="nav-wrap">
+                <nav class="nav" aria-label="Primary">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="games.html" data-i18n="nav_games">Games</a>
+                    <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+                    <a href="terms.html" data-i18n="nav_terms">Terms</a>
+                </nav>
+
+                <div class="lang" title="Language">
+                    <span class="lang-label" data-i18n="lang">Lang</span>
+                    <select id="langSelect" aria-label="Language selector">
+                        <option value="en">EN</option>
+                        <option value="tr">TR</option>
+                    </select>
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="container mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="games.html" data-i18n="nav_games">Games</a>
+            <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+            <a href="terms.html" data-i18n="nav_terms">Terms</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="container hero fade" id="top">
+        <div class="hero-grid">
+            <div>
+                <div class="kicker">
+                    <span class="pill"><span class="dot blue"></span><span data-i18n="pill_1">Premium Mobile
+                            Studio</span></span>
+                    <span class="pill"><span class="dot red"></span><span data-i18n="pill_2">Neon Identity</span></span>
+
+                    <!-- NEW: direct Play links -->
+                    <a class="play-mini" href="https://play.google.com/store/apps/details?id=com.zaynexa.gameraiders"
+                        target="_blank" rel="noopener">
+                        <span class="pm-dot blue"></span><span data-i18n="pm_galaxy">Galaxy on Play</span>
+                    </a>
+
+                    <a class="play-mini" href="https://play.google.com/store/apps/details?id=com.zaynexa.zaynblock"
+                        target="_blank" rel="noopener">
+                        <span class="pm-dot red"></span><span data-i18n="pm_zx">ZX Block on Play</span>
+                    </a>
+                </div>
+
+                <h1>
+                    <span data-i18n="hero_title_1">We build</span> <span class="grad"
+                        data-i18n="hero_title_2">premium</span>
+                    <span data-i18n="hero_title_3">mobile experiences.</span>
+                </h1>
+
+                <p data-i18n="hero_sub">
+                    Independent mobile game studio focused on progression, strong visual identity and long-term
+                    engagement.
+                </p>
+
+                <div class="cta">
+                    <a class="btn primary" href="games.html" data-i18n="cta_games">View Our Games</a>
+                    <a class="btn ghost" href="#studio" data-i18n="cta_about">Studio Philosophy</a>
+                </div>
+
+                <div class="meta">
+                    <div class="meta-card">
+                        <div class="meta-title" data-i18n="meta_focus_t">Focus</div>
+                        <div class="meta-value" data-i18n="meta_focus_v">Action • Puzzle • Progression</div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-title" data-i18n="meta_platform_t">Platform</div>
+                        <div class="meta-value" data-i18n="meta_platform_v">Android • iOS (plan)</div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-title" data-i18n="meta_status_t">Status</div>
+                        <div class="meta-value" data-i18n="meta_status_v">Testing → Release</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="hero-card">
+                    <img class="hero-logo" src="assets/img/studio/logo.png" alt="Zaynexa Game Logo" />
+                    <div class="mini-row">
+                        <div class="mini">
+                            <div class="mini-badge blue">NEON</div>
+                            <div class="mini-text" data-i18n="mini_1">Blue × Red signature identity.</div>
+                        </div>
+                        <div class="mini">
+                            <div class="mini-badge red">PRO</div>
+                            <div class="mini-text" data-i18n="mini_2">Store-ready UI & monetization.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Games preview -->
+    <section class="container section fade" id="games">
+        <div class="section-head">
+            <h2 data-i18n="games_title">Featured Games</h2>
+            <p data-i18n="games_desc">Two premium titles with distinct identities — action and neon puzzle.</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="card-top">
+                    <div class="tag">Action</div>
+                    <div class="tag outline">Mobile</div>
+                </div>
+
+                <div class="card-media">
+                    <img src="assets/img/games/galaxy/hero.jpg" alt="Galaxy Raiders cover" loading="lazy">
+                </div>
+
+                <h3>Galaxy Raiders</h3>
+                <p data-i18n="g1_desc">Fast sci-fi shooter with boss battles and long-term progression.</p>
+
+                <div class="card-actions">
+                    <a class="btn small primary" href="games/galaxy.html" data-i18n="btn_view">View Game</a>
+
+                    <!-- NEW: Play Store badge -->
+                    <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.zaynexa.gameraiders"
+                        target="_blank" rel="noopener" aria-label="Galaxy Raiders on Google Play">
+                        <img src="assets/img/google-play-badge.png" alt="Get it on Google Play">
+                    </a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <div class="tag">Puzzle</div>
+                    <div class="tag outline">Neon</div>
+                </div>
+
+                <div class="card-media">
+                    <img src="assets/img/games/zx/hero.jpg" alt="Zaynexa Blocks cover" loading="lazy">
+                </div>
+
+                <h3>ZAYNEXA BLOCKS</h3>
+                <p data-i18n="g2_desc">Neon merge puzzle with themes, rewards, and progression milestones.</p>
+
+                <div class="card-actions">
+                    <a class="btn small primary" href="games/zxblock.html" data-i18n="btn_view">View Game</a>
+
+                    <!-- NEW: Play Store badge -->
+                    <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.zaynexa.zaynblock"
+                        target="_blank" rel="noopener" aria-label="Zaynexa Blocks on Google Play">
+                        <img src="assets/img/google-play-badge.png" alt="Get it on Google Play">
+                    </a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <div class="tag" data-i18n="tag_coming">Coming</div>
+                    <div class="tag outline" data-i18n="tag_in_dev">In Dev</div>
+                </div>
+
+                <h3 data-i18n="coming_title">Next Project</h3>
+                <p data-i18n="coming_desc">
+                    New premium mobile experience in development. The site is ready to scale with more games.
+                </p>
+
+                <div class="card-actions">
+                    <a class="btn small ghost" href="games.html" data-i18n="btn_all">All Games</a>
+                    <a class="btn small ghost" href="#contact" data-i18n="btn_contact">Contact</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Studio philosophy -->
+    <section class="container section fade" id="studio">
+        <div class="section-head">
+            <h2 data-i18n="studio_title">Studio Philosophy</h2>
+            <p data-i18n="studio_desc">
+                We keep it simple: premium feel, fair systems, long-term retention — without sacrificing performance.
+            </p>
+        </div>
+
+        <div class="philosophy">
+            <div class="ph-box">
+                <h3 data-i18n="ph_1_t">Design that feels premium</h3>
+                <p data-i18n="ph_1_d">
+                    Clean UI, strong typography, and a consistent neon identity across all titles.
+                </p>
+            </div>
+
+            <div class="ph-box">
+                <h3 data-i18n="ph_2_t">Progression that lasts</h3>
+                <div class="chips">
+                    <span class="chip blue" data-i18n="chip_1">Quality</span>
+                    <span class="chip red" data-i18n="chip_2">Speed</span>
+                    <span class="chip blue" data-i18n="chip_3">Performance</span>
+                    <span class="chip red" data-i18n="chip_4">Transparency</span>
+                </div>
+                <p class="muted" data-i18n="ph_2_d">
+                    Systems built for long sessions: milestones, themes, rewards, and meaningful upgrades.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="container section fade" id="contact">
+        <div class="section-head">
+            <h2 data-i18n="contact_title">Contact</h2>
+            <p data-i18n="contact_desc">For partnerships, press, or support — reach out anytime.</p>
+        </div>
+
+        <div class="contact">
+            <div class="contact-card">
+                <div class="contact-title" data-i18n="email_title">Email</div>
+                <a class="contact-link" href="mailto:zaynexagame@gmail.com">zaynexagame@gmail.com</a>
+                <div class="muted" style="margin-top:8px" data-i18n="email_note">Business / support inquiries.</div>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-title" data-i18n="social_title">Social</div>
+                <div class="social-row">
+                    <a class="social" href="https://www.instagram.com/zaynexagame?igsh=MWo0N2pqbjVqc3d4YQ=="
+                        target="_blank" rel="noopener">Instagram</a>
+                    <a class="social" href="https://www.tiktok.com/@zaynexa_game" target="_blank"
+                        rel="noopener">TikTok</a>
+                    <a class="social" href="https://www.facebook.com/profile.php?id=61585404335573" target="_blank"
+                        rel="noopener">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <span class="brand-text">ZAYNEXA GAME</span>
+                <span class="muted"> © <span id="year"></span></span>
+            </div>
+            <div class="muted">
+                <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+                <span> | </span>
+                <a href="terms.html" data-i18n="nav_terms">Terms</a>
+                <span> | </span>
+                <a href="#top" data-i18n="back_top">Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== Footer year =====
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // ===== Mobile menu =====
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobileMenu");
+        hamburger?.addEventListener("click", () => mobileMenu.classList.toggle("show"));
+        mobileMenu?.querySelectorAll("a").forEach(a => {
+            a.addEventListener("click", () => mobileMenu.classList.remove("show"));
+        });
+
+        // ===== i18n =====
+        const dict = {
+            en: {
+                lang: "Lang",
+                nav_home: "Home",
+                nav_games: "Games",
+                nav_privacy: "Privacy",
+                nav_terms: "Terms",
+                pill_1: "Premium Mobile Studio",
+                pill_2: "Neon Identity",
+                pm_galaxy: "Galaxy on Play",
+                pm_zx: "ZX Block on Play",
+                hero_title_1: "We build",
+                hero_title_2: "premium",
+                hero_title_3: "mobile experiences.",
+                hero_sub: "Independent mobile game studio focused on progression, strong visual identity and long-term engagement.",
+                cta_games: "View Our Games",
+                cta_about: "Studio Philosophy",
+                meta_focus_t: "Focus",
+                meta_focus_v: "Action • Puzzle • Progression",
+                meta_platform_t: "Platform",
+                meta_platform_v: "Android • iOS (plan)",
+                meta_status_t: "Status",
+                meta_status_v: "Testing → Release",
+                mini_1: "Blue × Red signature identity.",
+                mini_2: "Store-ready UI & monetization.",
+                games_title: "Featured Games",
+                games_desc: "Two premium titles with distinct identities — action and neon puzzle.",
+                g1_desc: "Fast sci-fi shooter with boss battles and long-term progression.",
+                g2_desc: "Neon merge puzzle with themes, rewards, and progression milestones.",
+                btn_view: "View Game",
+                btn_all: "All Games",
+                tag_coming: "Coming",
+                tag_in_dev: "In Dev",
+                coming_title: "Next Project",
+                coming_desc: "New premium mobile experience in development. The site is ready to scale with more games.",
+                btn_contact: "Contact",
+                studio_title: "Studio Philosophy",
+                studio_desc: "We keep it simple: premium feel, fair systems, long-term retention — without sacrificing performance.",
+                ph_1_t: "Design that feels premium",
+                ph_1_d: "Clean UI, strong typography, and a consistent neon identity across all titles.",
+                ph_2_t: "Progression that lasts",
+                chip_1: "Quality",
+                chip_2: "Speed",
+                chip_3: "Performance",
+                chip_4: "Transparency",
+                ph_2_d: "Systems built for long sessions: milestones, themes, rewards, and meaningful upgrades.",
+                contact_title: "Contact",
+                contact_desc: "For partnerships, press, or support — reach out anytime.",
+                email_title: "Email",
+                email_note: "Business / support inquiries.",
+                social_title: "Social",
+                back_top: "Top"
+            },
+            tr: {
+                lang: "Dil",
+                nav_home: "Anasayfa",
+                nav_games: "Oyunlar",
+                nav_privacy: "Gizlilik",
+                nav_terms: "Şartlar",
+                pill_1: "Premium Mobil Stüdyo",
+                pill_2: "Neon Kimlik",
+                pm_galaxy: "Galaxy Play’de",
+                pm_zx: "ZX Block Play’de",
+                hero_title_1: "Yeni nesil",
+                hero_title_2: "premium",
+                hero_title_3: "mobil deneyimler.",
+                hero_sub: "İlerleme sistemleri, güçlü görsel kimlik ve uzun ömürlü oynanış odaklı bağımsız mobil oyun stüdyosu.",
+                cta_games: "Oyunlara Git",
+                cta_about: "Stüdyo Yaklaşımı",
+                meta_focus_t: "Odak",
+                meta_focus_v: "Action • Puzzle • Progression",
+                meta_platform_t: "Platform",
+                meta_platform_v: "Android • iOS (plan)",
+                meta_status_t: "Durum",
+                meta_status_v: "Test → Yayın",
+                mini_1: "Mavi × Kırmızı imza stil.",
+                mini_2: "Store hazır UI & monetizasyon.",
+                games_title: "Öne Çıkan Oyunlar",
+                games_desc: "İki premium oyun: aksiyon ve neon puzzle kimliği.",
+                g1_desc: "Boss savaşları ve uzun vadeli ilerlemeli hızlı sci-fi shooter.",
+                g2_desc: "Tema, ödül ve milestone’larla neon merge puzzle deneyimi.",
+                btn_view: "Oyunu Gör",
+                btn_all: "Tüm Oyunlar",
+                tag_coming: "Yakında",
+                tag_in_dev: "Geliştirme",
+                coming_title: "Sıradaki Proje",
+                coming_desc: "Yeni premium mobil oyun geliştiriliyor. Site altyapısı yeni oyunlara hazır.",
+                btn_contact: "İletişim",
+                studio_title: "Stüdyo Yaklaşımı",
+                studio_desc: "Basit ama güçlü: premium hissiyat, adil sistemler, uzun vadeli bağlılık — performanstan ödün vermeden.",
+                ph_1_t: "Premium hissettiren tasarım",
+                ph_1_d: "Temiz UI, güçlü tipografi ve tüm oyunlarda tutarlı neon kimlik.",
+                ph_2_t: "Uzun ömürlü ilerleme",
+                chip_1: "Kalite",
+                chip_2: "Hız",
+                chip_3: "Performans",
+                chip_4: "Şeffaflık",
+                ph_2_d: "Uzun süre oynatan sistemler: milestone, tema, ödül ve anlamlı yükseltmeler.",
+                contact_title: "İletişim",
+                contact_desc: "İş birliği, basın veya destek için her zaman ulaşabilirsin.",
+                email_title: "E-posta",
+                email_note: "İş birliği / destek için.",
+                social_title: "Sosyal",
+                back_top: "Yukarı"
+            }
+        };
+
+        function applyLang(lang) {
+            const d = dict[lang] || dict.en;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (d[key]) el.textContent = d[key];
+            });
+            localStorage.setItem("zx_lang", lang);
+        }
+
+        const langSelect = document.getElementById("langSelect");
+        const saved = localStorage.getItem("zx_lang") || "en";
+        langSelect.value = saved;
+        applyLang(saved);
+
+        langSelect.addEventListener("change", (e) => {
+            applyLang(e.target.value);
+        });
+
+        // ===== Scroll fade =====
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add("show");
+            });
+        }, { threshold: 0.18 });
+        document.querySelectorAll(".fade").forEach(el => io.observe(el));
+
+        // ===== Stars (subtle & correct scaling) =====
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+        function setupStars() {
+            const dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            canvas.style.width = window.innerWidth + "px";
+            canvas.style.height = window.innerHeight + "px";
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(240, Math.floor((window.innerWidth * window.innerHeight) / 13500));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: Math.random() * 1.35 + 0.2,
+                a: Math.random() * 0.55 + 0.12,
+                s: Math.random() * 0.22 + 0.05
+            }));
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            const g = ctx.createRadialGradient(
+                window.innerWidth / 2, window.innerHeight / 3, 40,
+                window.innerWidth / 2, window.innerHeight / 3, Math.max(window.innerWidth, window.innerHeight)
+            );
+            g.addColorStop(0, "rgba(255,255,255,0.02)");
+            g.addColorStop(1, "rgba(0,0,0,0.26)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+            for (const st of stars) {
+                st.y += st.s;
+                if (st.y > window.innerHeight + 8) st.y = -8;
+                ctx.globalAlpha = st.a;
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                ctx.fillStyle = "white";
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener("resize", setupStars);
+        setupStars();
+        drawStars();
+
+        // ===== Mouse parallax glow (very light) =====
+        const glow = document.getElementById("glowParallax");
+        let mx = 0, my = 0, tx = 0, ty = 0;
+        window.addEventListener("mousemove", (e) => {
+            mx = (e.clientX / window.innerWidth - 0.5) * 2;  // -1..1
+            my = (e.clientY / window.innerHeight - 0.5) * 2; // -1..1
+        });
+
+        function parallaxTick() {
+            tx += (mx - tx) * 0.06;
+            ty += (my - ty) * 0.06;
+            if (glow) glow.style.transform = `translate3d(${tx * 22}px, ${ty * 16}px, 0)`;
+            requestAnimationFrame(parallaxTick);
+        }
+        parallaxTick();
+
+        // ===== Shooting star (rare, not spam) =====
+        const shooting = document.getElementById("shootingStar");
+        function shootOnce() {
+            if (!shooting) return;
+            if (document.hidden) return;
+            shooting.classList.remove("go");
+            // random delay to restart clean
+            setTimeout(() => {
+                shooting.classList.add("go");
+                setTimeout(() => shooting.classList.remove("go"), 1300);
+            }, 50);
+        }
+
+        // every ~12-22s random
+        function scheduleShoot() {
+            const t = Math.floor(Math.random() * 10000) + 12000;
+            setTimeout(() => {
+                shootOnce();
+                scheduleShoot();
+            }, t);
+        }
+        scheduleShoot();
+    </script>
+</body>
+
+</html>

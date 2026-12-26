@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Galaxy Raiders | ZAYNEXA GAME</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+        content="Galaxy Raiders is a premium sci-fi space shooter developed by ZAYNEXA GAME. Boss battles, progression and intense combat." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <style>
+        /* =========================
+      GALAXY RAIDERS — PRO PAGE
+      Consistent with ZAYNEXA neon identity
+     ========================= */
+
+        body {
+            background:
+                radial-gradient(circle at 18% 28%, rgba(0, 207, 255, .18), transparent 42%),
+                radial-gradient(circle at 82% 58%, rgba(255, 59, 59, .14), transparent 44%),
+                radial-gradient(circle at 50% 86%, rgba(107, 78, 255, .12), transparent 48%),
+                #05060c;
+            overflow-x: hidden;
+        }
+
+        /* Background FX layer */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        #stars {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .glow {
+            position: absolute;
+            width: 760px;
+            height: 760px;
+            border-radius: 999px;
+            filter: blur(170px);
+            opacity: .58;
+            animation: glowPulse 6.8s ease-in-out infinite alternate;
+        }
+
+        .glow-left {
+            left: -300px;
+            top: 40px;
+            background: radial-gradient(circle at 30% 30%, var(--blue), transparent 60%);
+        }
+
+        .glow-right {
+            right: -300px;
+            top: 210px;
+            background: radial-gradient(circle at 70% 30%, var(--red), transparent 60%);
+        }
+
+        @keyframes glowPulse {
+            from {
+                opacity: .44;
+                transform: translateY(0)
+            }
+
+            to {
+                opacity: .66;
+                transform: translateY(18px)
+            }
+        }
+
+        /* =========================
+      HEADER (same quality as home/zx)
+     ========================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(to bottom, rgba(11, 13, 18, .78), rgba(11, 13, 18, .42));
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(0, 207, 255, .16), rgba(255, 59, 59, .14));
+            border: 1px solid rgba(255, 255, 255, .12);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, .45);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .brand-mark::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            pointer-events: none;
+        }
+
+        .brand-mark img {
+            height: 22px;
+            width: auto;
+            filter: drop-shadow(0 0 16px rgba(0, 207, 255, .22)) drop-shadow(0 0 16px rgba(255, 59, 59, .16));
+        }
+
+        .brand-text {
+            font-weight: 800;
+            letter-spacing: .16em;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 18px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 14px;
+        }
+
+        .nav a {
+            padding: 8px 10px;
+            border-radius: 10px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, .06);
+            color: rgba(255, 255, 255, .92);
+        }
+
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .04);
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            margin: 4px auto;
+            background: rgba(255, 255, 255, .86);
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            display: none;
+            padding: 10px 0 16px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 10px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, .72);
+            text-decoration: none;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255, 255, 255, .06);
+            color: rgba(255, 255, 255, .92);
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        @media (max-width: 860px) {
+            .nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+        }
+
+        /* =========================
+      HERO (cinematic)
+     ========================= */
+        .hero {
+            padding: 78px 0 24px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.12fr .88fr;
+            gap: 42px;
+            align-items: center;
+        }
+
+        .kicker {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            color: rgba(255, 255, 255, .72);
+            font-size: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot.blue {
+            background: var(--blue);
+            box-shadow: 0 0 16px rgba(0, 207, 255, .55);
+        }
+
+        .dot.red {
+            background: var(--red);
+            box-shadow: 0 0 16px rgba(255, 59, 59, .55);
+        }
+
+        .title {
+            font-size: clamp(44px, 5.2vw, 70px);
+            line-height: 1.05;
+            margin: 0 0 12px;
+            font-weight: 800;
+        }
+
+        .grad {
+            background: linear-gradient(90deg, var(--blue), var(--violet), var(--red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            margin: 0 0 22px;
+            color: rgba(255, 255, 255, .72);
+            max-width: 66ch;
+            line-height: 1.65;
+            font-size: 15px;
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .store-badge img {
+            height: 60px;
+            transition: transform .25s ease;
+            display: block;
+        }
+
+        .store-badge img:hover {
+            transform: scale(1.06);
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .meta-card {
+            border-radius: 18px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .meta-title {
+            color: rgba(255, 255, 255, .65);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .meta-value {
+            font-size: 13px;
+        }
+
+        /* Right showcase: double frame */
+        .showcase {
+            position: relative;
+            border-radius: 26px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background:
+                radial-gradient(circle at 30% 20%, rgba(0, 207, 255, .14), transparent 55%),
+                radial-gradient(circle at 70% 40%, rgba(255, 59, 59, .14), transparent 55%),
+                rgba(255, 255, 255, .02);
+            box-shadow: 0 26px 100px rgba(0, 0, 0, .58);
+            overflow: hidden;
+        }
+
+        .showcase::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            pointer-events: none;
+        }
+
+        .cover {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .02);
+        }
+
+        .cover img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.01);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meta {
+                grid-template-columns: 1fr;
+            }
+
+            .cover img {
+                height: 250px;
+            }
+        }
+
+        /* =========================
+      SECTIONS
+     ========================= */
+        .section {
+            padding: 54px 0;
+        }
+
+        .section-head h2 {
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        .section-head p {
+            margin: 0 0 18px;
+            color: rgba(255, 255, 255, .68);
+            max-width: 76ch;
+            line-height: 1.6;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 980px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+      TRAILERS (multi)
+     ========================= */
+        .trailers-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .trailers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .video-main {
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .02);
+            overflow: hidden;
+        }
+
+        .video-main video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            background: #000;
+        }
+
+        .video-list {
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            padding: 12px;
+        }
+
+        .video-item {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 12px;
+            align-items: center;
+            padding: 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(0, 0, 0, .12);
+            cursor: pointer;
+            transition: transform .18s ease, background .18s ease;
+            user-select: none;
+            margin-bottom: 10px;
+        }
+
+        .video-item:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .video-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .thumb {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .02);
+            height: 62px;
+            display: grid;
+            place-items: center;
+            color: rgba(255, 255, 255, .65);
+            font-size: 12px;
+            letter-spacing: .02em;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vtitle {
+            font-weight: 800;
+            margin: 0 0 4px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, .92);
+        }
+
+        .vdesc {
+            margin: 0;
+            color: rgba(255, 255, 255, .68);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .video-item.active {
+            border-color: rgba(0, 207, 255, .28);
+            background: rgba(0, 207, 255, .06);
+        }
+
+        /* =========================
+      GALLERY
+     ========================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .shot {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .02);
+        }
+
+        .shot img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform .25s ease;
+        }
+
+        .shot:hover img {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 980px) {
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .shot img {
+                height: 240px;
+            }
+        }
+
+        /* =========================
+      CTA + Sticky mobile bar
+     ========================= */
+        .cta-section {
+            text-align: center;
+            padding: 96px 0;
+            background: radial-gradient(circle at center,
+                    rgba(0, 207, 255, .14),
+                    rgba(107, 78, 255, .10),
+                    rgba(255, 59, 59, .08),
+                    transparent 70%);
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .sticky-cta {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 10px 12px;
+            background: rgba(11, 13, 18, .78);
+            border-top: 1px solid rgba(255, 255, 255, .10);
+            backdrop-filter: blur(12px);
+            z-index: 60;
+            display: none;
+        }
+
+        .sticky-cta-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .sticky-cta .name {
+            font-weight: 800;
+            letter-spacing: .06em;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .86);
+        }
+
+        @media (max-width: 860px) {
+            .sticky-cta {
+                display: block;
+            }
+        }
+
+        /* Fade */
+        .fade {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .glow {
+                animation: none !important;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 22px 0;
+            background: rgba(0, 0, 0, .18);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .muted {
+            color: rgba(255, 255, 255, .65);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background FX -->
+    <div class="bg" aria-hidden="true">
+        <canvas id="stars"></canvas>
+        <div class="glow glow-left"></div>
+        <div class="glow glow-right"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html" aria-label="Zaynexa Game Home">
+                <span class="brand-mark">
+                    <img src="../assets/img/studio/logo.png" alt="Zaynexa Game" />
+                </span>
+                <span class="brand-text">ZAYNEXA GAME</span>
+            </a>
+
+            <div class="nav-wrap">
+                <nav class="nav" aria-label="Primary">
+                    <a href="../index.html">Home</a>
+                    <a href="../games.html">Games</a>
+                    <a href="../privacy.html">Privacy</a>
+                    <a href="../terms.html">Terms</a>
+                </nav>
+
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="container mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+            <a href="../index.html">Home</a>
+            <a href="../games.html">Games</a>
+            <a href="../privacy.html">Privacy</a>
+            <a href="../terms.html">Terms</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="container hero fade" id="top">
+        <div class="hero-grid">
+            <div>
+                <div class="kicker">
+                    <span class="pill"><span class="dot blue"></span>Premium Sci-Fi Shooter</span>
+                    <span class="pill"><span class="dot red"></span>Boss Battles + Progression</span>
+                </div>
+
+                <h1 class="title"><span class="grad">GALAXY</span> RAIDERS</h1>
+
+                <p class="sub">
+                    Enter deep space. Survive escalating enemy waves, defeat epic bosses, and upgrade your ship to
+                    dominate the
+                    galaxy.
+                </p>
+
+                <div class="cta">
+                    <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.zaynexa.gameraiders"
+                        target="_blank" rel="noopener">
+                        <img src="../assets/img/google-play-badge.png" alt="Get it on Google Play" />
+                    </a>
+
+                    <a class="btn ghost" href="#trailers">Watch Trailers</a>
+                    <a class="btn ghost" href="#media">Screenshots</a>
+                </div>
+
+                <div class="meta">
+                    <div class="meta-card">
+                        <div class="meta-title">Genre</div>
+                        <div class="meta-value">Action • Shooter • Sci-Fi</div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-title">Gameplay</div>
+                        <div class="meta-value">Waves • Bosses • Upgrades</div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-title">Progression</div>
+                        <div class="meta-value">Ships • Power • Mastery</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="showcase">
+                    <div class="cover">
+                        <img src="../assets/img/games/galaxy/hero.jpg" alt="Galaxy Raiders Gameplay" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TRAILERS (multi) -->
+    <section class="container section fade" id="trailers">
+        <div class="section-head">
+            <h2>Trailers</h2>
+            <p>Pick a trailer from the list — you can add unlimited videos by duplicating one <code>.video-item</code>.
+            </p>
+        </div>
+
+        <div class="trailers-grid">
+            <!-- Main video player -->
+            <div class="video-main">
+                <video id="mainVideo" controls playsinline preload="none" poster="../assets/img/games/galaxy/hero.jpg">
+                    <source id="mainSource" src="../assets/video/galaxy-trailer.mp4" type="video/mp4" />
+                </video>
+            </div>
+
+            <!-- Playlist -->
+            <div class="video-list" aria-label="Trailer list">
+                <!-- ✅ Add more by copying this block and changing data-src / title / thumb -->
+                <div class="video-item active" data-src="../assets/video/galaxy-trailer.mp4">
+                    <div class="thumb">
+                        <!-- If you have thumbnails, put them here:
+            <img src="../assets/img/games/galaxy/trailer1.jpg" alt="Trailer 1 thumbnail" />
+            -->
+                        Trailer 1
+                    </div>
+                    <div>
+                        <p class="vtitle">Gameplay Trailer</p>
+                        <p class="vdesc">Core gameplay, combat rhythm, and UI clarity.</p>
+                    </div>
+                </div>
+
+                <div class="video-item" data-src="../assets/video/galaxy-trailer-2.mp4">
+                    <div class="thumb">Trailer 2</div>
+                    <div>
+                        <p class="vtitle">Boss Showcase</p>
+                        <p class="vdesc">Epic bosses, patterns, and upgrade power spikes.</p>
+                    </div>
+                </div>
+
+                <div class="video-item" data-src="../assets/video/galaxy-trailer-3.mp4">
+                    <div class="thumb">Trailer 3</div>
+                    <div>
+                        <p class="vtitle">Progression & Upgrades</p>
+                        <p class="vdesc">Unlocks, ship power, and long-term progression.</p>
+                    </div>
+                </div>
+
+                <!-- NOTE:
+          If trailer-2.mp4 / trailer-3.mp4 doesn't exist yet, remove those items or
+          replace the src with your real file paths to avoid 404.
+        -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container section fade" id="features">
+        <div class="section-head">
+            <h2>Game Features</h2>
+            <p>Designed for smooth mobile action, readable UI, and satisfying long-term progression.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="card">
+                <h3>🚀 Fast Combat</h3>
+                <p>Responsive controls, dynamic enemy waves, and satisfying VFX feedback.</p>
+            </div>
+            <div class="card">
+                <h3>👾 Boss Battles</h3>
+                <p>Unique mechanics, escalating patterns, and rewarding skill progression.</p>
+            </div>
+            <div class="card">
+                <h3>📈 Progression</h3>
+                <p>Upgrade ships, unlock abilities, and scale your power across runs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="container section fade" id="media">
+        <div class="section-head">
+            <h2>Screenshots</h2>
+            <p>Space combat, bosses, and the neon sci-fi vibe.</p>
+        </div>
+
+        <div class="gallery">
+            <figure class="shot"><img src="../assets/img/games/galaxy/shot1.jpg" alt="Galaxy Raiders screenshot 1"
+                    loading="lazy"></figure>
+            <figure class="shot"><img src="../assets/img/games/galaxy/shot2.jpg" alt="Galaxy Raiders screenshot 2"
+                    loading="lazy"></figure>
+            <figure class="shot"><img src="../assets/img/games/galaxy/shot3.jpg" alt="Galaxy Raiders screenshot 3"
+                    loading="lazy"></figure>
+            <figure class="shot"><img src="../assets/img/games/galaxy/shot4.jpg" alt="Galaxy Raiders screenshot 4"
+                    loading="lazy"></figure>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section fade">
+        <div class="container">
+            <h2>Ready to Conquer the Galaxy?</h2>
+            <br>
+            <a href="https://play.google.com/store/apps/details?id=com.zaynexa.gameraiders" target="_blank"
+                rel="noopener" class="btn primary">
+                Get it on Google Play
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <span class="brand-text">ZAYNEXA GAME</span>
+                <span class="muted"> © <span id="year"></span></span>
+            </div>
+            <div class="muted">
+                <a href="../privacy.html">Privacy</a>
+                <span> | </span>
+                <a href="../terms.html">Terms</a>
+                <span> | </span>
+                <a href="#top">Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA (mobile) -->
+    <div class="sticky-cta" role="region" aria-label="Quick download">
+        <div class="sticky-cta-inner">
+            <div class="name">GALAXY RAIDERS</div>
+            <a class="btn small primary" href="https://play.google.com/store/apps/details?id=com.zaynexa.gameraiders"
+                target="_blank" rel="noopener">
+                Google Play
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // YEAR
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Mobile menu
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobileMenu");
+        hamburger?.addEventListener("click", () => mobileMenu.classList.toggle("show"));
+        mobileMenu?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("show")));
+
+        // Fade
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("show"); });
+        }, { threshold: 0.16 });
+        document.querySelectorAll(".fade").forEach(el => io.observe(el));
+
+        // Stars (hiDPI correct scaling)
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+        let stars = [];
+
+        function setupStars() {
+            const dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            canvas.style.width = window.innerWidth + "px";
+            canvas.style.height = window.innerHeight + "px";
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(240, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: Math.random() * 1.4 + 0.2,
+                a: Math.random() * 0.55 + 0.15,
+                s: Math.random() * 0.22 + 0.06
+            }));
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            const g = ctx.createRadialGradient(
+                window.innerWidth / 2, window.innerHeight / 3, 40,
+                window.innerWidth / 2, window.innerHeight / 3, Math.max(window.innerWidth, window.innerHeight)
+            );
+            g.addColorStop(0, "rgba(255,255,255,0.02)");
+            g.addColorStop(1, "rgba(0,0,0,0.26)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+            for (const st of stars) {
+                st.y += st.s;
+                if (st.y > window.innerHeight + 8) st.y = -8;
+                ctx.globalAlpha = st.a;
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                ctx.fillStyle = "white";
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener("resize", setupStars);
+        setupStars();
+        drawStars();
+
+        // Multi-trailer playlist
+        const mainVideo = document.getElementById("mainVideo");
+        const mainSource = document.getElementById("mainSource");
+        const items = Array.from(document.querySelectorAll(".video-item"));
+
+        function setActive(item) {
+            items.forEach(x => x.classList.remove("active"));
+            item.classList.add("active");
+
+            const src = item.getAttribute("data-src");
+            if (!src) return;
+
+            // Swap source safely
+            const wasPlaying = !mainVideo.paused;
+            mainSource.src = src;
+            mainVideo.load();
+            if (wasPlaying) mainVideo.play().catch(() => { });
+        }
+
+        items.forEach(item => {
+            item.addEventListener("click", () => setActive(item));
+            item.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") setActive(item);
+            });
+            item.setAttribute("tabindex", "0");
+            item.setAttribute("role", "button");
+            item.setAttribute("aria-label", "Select trailer");
+        });
+
+        // Optional: click "Watch Trailers" to start playing first trailer
+        // (keeps it quiet unless user clicks)
+    </script>
+</body>
+
+</html>
