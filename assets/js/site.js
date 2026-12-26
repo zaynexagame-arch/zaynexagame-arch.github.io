@@ -25,6 +25,9 @@
   // tema secici
   var ts=document.querySelector('.tema');
   if(ts)$('.secim button').forEach(function(b){b.addEventListener('click',function(){$('.secim button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});ts.style.setProperty('--t',b.dataset.c);$('.tema .phone img').forEach(function(m,i){m.classList.toggle('on',i==b.dataset.t)})})});
+  // fragman secici
+  var pr=document.querySelector('.perdeler');
+  if(pr)$('.sec button').forEach(function(b){b.addEventListener('click',function(){pr.dataset.k=b.dataset.k;$('.sec button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});$('video.film').forEach(function(v){v.pause()});$('.perde').forEach(function(x){x.classList.toggle('on',x.dataset.k==b.dataset.k)})})});
   // ucusan bloklar ve kaydirdikca buyuyen sayi
   var ust=document.querySelector('.top'),uc=document.querySelector('.uc'),bu=document.querySelector('.buyur'),bek=false,px=0,py=0;
   var N=['2','4','8','16','32','64','128','256','512','1024','2048','4096','8192','16K','32K','65K','131K','262K','524K','1M'],son=0;
