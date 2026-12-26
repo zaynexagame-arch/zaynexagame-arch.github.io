@@ -1,835 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <title>Privacy Policy | ZAYNEXA GAME</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <meta name="description"
-        content="Privacy Policy for ZAYNEXA GAME mobile applications and website. Learn what data we collect, how we use it, and your rights." />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="assets/css/base.css" />
-
-    <style>
-        /* =========================
-      ZAYNEXA — PRIVACY (PRO)
-      Match home neon identity
-     ========================= */
-        body {
-            background:
-                radial-gradient(circle at 18% 28%, rgba(0, 207, 255, .14), transparent 42%),
-                radial-gradient(circle at 82% 58%, rgba(255, 59, 59, .12), transparent 44%),
-                radial-gradient(circle at 50% 86%, rgba(107, 78, 255, .10), transparent 48%),
-                #05060c;
-            overflow-x: hidden;
-        }
-
-        /* Background layer */
-        .bg {
-            position: fixed;
-            inset: 0;
-            z-index: -3;
-            pointer-events: none;
-        }
-
-        #stars {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .glow {
-            position: absolute;
-            width: 760px;
-            height: 760px;
-            border-radius: 999px;
-            filter: blur(180px);
-            opacity: .58;
-            animation: glowPulse 6.5s ease-in-out infinite alternate;
-        }
-
-        .glow-left {
-            left: -300px;
-            top: 40px;
-            background: radial-gradient(circle at 30% 30%, var(--blue), transparent 60%);
-        }
-
-        .glow-right {
-            right: -300px;
-            top: 220px;
-            background: radial-gradient(circle at 70% 30%, var(--red), transparent 60%);
-        }
-
-        @keyframes glowPulse {
-            from {
-                opacity: .44;
-                transform: translateY(0)
-            }
-
-            to {
-                opacity: .66;
-                transform: translateY(18px)
-            }
-        }
-
-        /* =========================
-      HEADER (consistent)
-     ========================= */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(12px);
-            background: linear-gradient(to bottom, rgba(11, 13, 18, .78), rgba(11, 13, 18, .42));
-            border-bottom: 1px solid rgba(255, 255, 255, .08);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 0;
-            gap: 14px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 220px;
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .brand-mark {
-            position: relative;
-            width: 42px;
-            height: 42px;
-            border-radius: 14px;
-            background: linear-gradient(145deg, rgba(0, 207, 255, .16), rgba(255, 59, 59, .14));
-            border: 1px solid rgba(255, 255, 255, .12);
-            box-shadow: 0 18px 60px rgba(0, 0, 0, .45);
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-        }
-
-        .brand-mark::before {
-            content: "";
-            position: absolute;
-            inset: 8px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, .16);
-            pointer-events: none;
-        }
-
-        .brand-mark img {
-            height: 22px;
-            width: auto;
-            filter: drop-shadow(0 0 16px rgba(0, 207, 255, .22)) drop-shadow(0 0 16px rgba(255, 59, 59, .16));
-        }
-
-        .brand-text {
-            font-weight: 800;
-            letter-spacing: .16em;
-            font-size: 12px;
-            white-space: nowrap;
-        }
-
-        .nav-wrap {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .nav {
-            display: flex;
-            gap: 18px;
-            color: rgba(255, 255, 255, .72);
-            font-size: 14px;
-        }
-
-        .nav a {
-            padding: 8px 10px;
-            border-radius: 10px;
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .nav a:hover {
-            background: rgba(255, 255, 255, .06);
-            color: rgba(255, 255, 255, .92);
-        }
-
-        .hamburger {
-            display: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, .10);
-            background: rgba(255, 255, 255, .04);
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 18px;
-            height: 2px;
-            margin: 4px auto;
-            background: rgba(255, 255, 255, .86);
-            border-radius: 2px;
-        }
-
-        .mobile-menu {
-            display: none;
-            padding: 10px 0 16px;
-            border-top: 1px solid rgba(255, 255, 255, .08);
-        }
-
-        .mobile-menu a {
-            display: block;
-            padding: 12px 10px;
-            border-radius: 10px;
-            color: rgba(255, 255, 255, .72);
-            text-decoration: none;
-        }
-
-        .mobile-menu a:hover {
-            background: rgba(255, 255, 255, .06);
-            color: rgba(255, 255, 255, .92);
-        }
-
-        .mobile-menu.show {
-            display: block;
-        }
-
-        @media (max-width: 860px) {
-            .nav {
-                display: none;
-            }
-
-            .hamburger {
-                display: block;
-            }
-
-            .brand {
-                min-width: auto;
-            }
-        }
-
-        /* =========================
-      PAGE LAYOUT
-     ========================= */
-        .page {
-            padding: 56px 0 70px;
-        }
-
-        .policy-wrap {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 18px;
-            align-items: start;
-        }
-
-        @media (max-width: 980px) {
-            .policy-wrap {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .policy-card {
-            border-radius: 26px;
-            padding: 22px;
-            border: 1px solid rgba(255, 255, 255, .10);
-            background: rgba(255, 255, 255, .03);
-            box-shadow: 0 26px 100px rgba(0, 0, 0, .55);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .policy-card::before {
-            content: "";
-            position: absolute;
-            inset: -80px;
-            background:
-                radial-gradient(circle at 30% 20%, rgba(0, 207, 255, .12), transparent 55%),
-                radial-gradient(circle at 70% 40%, rgba(255, 59, 59, .10), transparent 55%);
-            filter: blur(20px);
-            opacity: .9;
-            pointer-events: none;
-        }
-
-        .policy-card>* {
-            position: relative;
-            z-index: 1;
-        }
-
-        .title {
-            margin: 0 0 10px;
-            font-size: clamp(30px, 3.4vw, 44px);
-            line-height: 1.1;
-        }
-
-        .grad {
-            background: linear-gradient(90deg, var(--blue), var(--violet), var(--red));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .sub {
-            margin: 0 0 18px;
-            color: rgba(255, 255, 255, .72);
-            line-height: 1.7;
-            max-width: 70ch;
-            font-size: 14px;
-        }
-
-        .meta-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, .10);
-            background: rgba(255, 255, 255, .03);
-            color: rgba(255, 255, 255, .72);
-            font-size: 12px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .dot.blue {
-            background: var(--blue);
-            box-shadow: 0 0 16px rgba(0, 207, 255, .45);
-        }
-
-        .dot.red {
-            background: var(--red);
-            box-shadow: 0 0 16px rgba(255, 59, 59, .40);
-        }
-
-        .policy h2 {
-            margin: 34px 0 10px;
-            font-size: 18px;
-            letter-spacing: .01em;
-        }
-
-        .policy p,
-        .policy li {
-            color: rgba(255, 255, 255, .75);
-            line-height: 1.75;
-            font-size: 14px;
-        }
-
-        .policy ul {
-            margin: 10px 0 0 18px;
-        }
-
-        .policy a {
-            color: rgba(0, 207, 255, .95);
-            text-decoration: none;
-        }
-
-        .policy a:hover {
-            text-decoration: underline;
-        }
-
-        .callout {
-            margin: 18px 0 6px;
-            border-radius: 18px;
-            padding: 14px;
-            border: 1px solid rgba(255, 255, 255, .10);
-            background: rgba(0, 0, 0, .18);
-        }
-
-        .callout strong {
-            color: rgba(255, 255, 255, .92);
-        }
-
-        /* TOC (sidebar) */
-        .toc {
-            position: sticky;
-            top: 92px;
-            border-radius: 22px;
-            padding: 16px;
-            border: 1px solid rgba(255, 255, 255, .10);
-            background: rgba(255, 255, 255, .03);
-        }
-
-        .toc-title {
-            font-weight: 800;
-            letter-spacing: .06em;
-            font-size: 12px;
-            color: rgba(255, 255, 255, .82);
-            margin-bottom: 10px;
-        }
-
-        .toc a {
-            display: block;
-            padding: 10px 10px;
-            border-radius: 12px;
-            color: rgba(255, 255, 255, .72);
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .toc a:hover {
-            background: rgba(255, 255, 255, .06);
-            color: rgba(255, 255, 255, .92);
-        }
-
-        .toc small {
-            display: block;
-            margin-top: 10px;
-            color: rgba(255, 255, 255, .55);
-            line-height: 1.5;
-        }
-
-        /* Back to top */
-        .back-top {
-            margin-top: 16px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 12px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, .12);
-            background: rgba(255, 255, 255, .03);
-            color: rgba(255, 255, 255, .80);
-            text-decoration: none;
-            font-size: 13px;
-            transition: transform .18s ease, background .18s ease;
-        }
-
-        .back-top:hover {
-            transform: translateY(-2px);
-            background: rgba(255, 255, 255, .06);
-        }
-
-        /* Footer */
-        .footer {
-            border-top: 1px solid rgba(255, 255, 255, .08);
-            padding: 22px 0;
-            background: rgba(0, 0, 0, .18);
-            margin-top: 30px;
-        }
-
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .muted {
-            color: rgba(255, 255, 255, .65);
-        }
-
-        /* Fade */
-        .fade {
-            opacity: 0;
-            transform: translateY(26px);
-            transition: opacity .75s ease, transform .75s ease;
-        }
-
-        .fade.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .fade {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-
-            .glow {
-                animation: none !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | ZAYNEXA GAME</title>
+<meta name="description" content="Privacy policy for ZX Block (ZaynBlock) and Galaxy Raiders by Zaynexa Game.">
+<meta name="google-site-verification" content="Agl7HpTbAQxSuRtDWH9uQ6lZcu0frg0l3MYdQelAmHI">
+<meta property="og:type" content="website"><meta property="og:title" content="Privacy Policy | ZAYNEXA GAME"><meta property="og:description" content="Privacy policy for ZX Block (ZaynBlock) and Galaxy Raiders by Zaynexa Game.">
+<meta property="og:url" content="https://zaynexagame-arch.github.io/privacy.html"><meta property="og:image" content="https://zaynexagame-arch.github.io/assets/img/paylas-en.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#150b3d">
+<link rel="icon" href="assets/img/icon-192.png"><link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<script>(function(){var l=(location.search.match(/[?&]lang=(tr|en)/)||[])[1];if(!l)try{l=localStorage.getItem('zx_lang')}catch(e){}if(l!='tr'&&l!='en')l=(navigator.language||'').toLowerCase().indexOf('tr')==0?'tr':'en';document.documentElement.lang=l})()</script>
+<link rel="preload" href="assets/font/rubik-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-
-<body>
-    <!-- Background FX -->
-    <div class="bg" aria-hidden="true">
-        <canvas id="stars"></canvas>
-        <div class="glow glow-left"></div>
-        <div class="glow glow-right"></div>
-    </div>
-
-    <!-- Header -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="index.html" aria-label="Zaynexa Game Home">
-                <span class="brand-mark">
-                    <img src="assets/img/studio/logo.png" alt="Zaynexa Game" />
-                </span>
-                <span class="brand-text">ZAYNEXA GAME</span>
-            </a>
-
-            <div class="nav-wrap">
-                <nav class="nav" aria-label="Primary">
-                    <a href="index.html">Home</a>
-                    <a href="games.html">Games</a>
-                    <a href="privacy.html">Privacy</a>
-                    <a href="terms.html">Terms</a>
-                </nav>
-
-                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
-        </div>
-
-        <div class="container mobile-menu" id="mobileMenu" aria-label="Mobile menu">
-            <a href="index.html">Home</a>
-            <a href="games.html">Games</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="terms.html">Terms</a>
-        </div>
-    </header>
-
-    <!-- Page -->
-    <main class="container page" id="top">
-        <div class="policy-wrap">
-            <!-- MAIN POLICY -->
-            <section class="policy-card policy" aria-label="Privacy Policy">
-                <h1 class="title"><span class="grad">Privacy</span> Policy</h1>
-
-                <p class="sub">
-                    This Privacy Policy explains how <strong>ZAYNEXA GAME</strong> (“we”, “our”, “us”) collects, uses,
-                    and
-                    protects information when you use our mobile games and our website.
-                </p>
-
-                <div class="meta-row">
-                    <span class="pill"><span class="dot blue"></span><span><strong>Effective date:</strong> January 1,
-                            2026</span></span>
-                    <span class="pill"><span class="dot red"></span><span><strong>Last updated:</strong> March 4,
-                            2026</span></span>
-                </div>
-
-                <div class="callout">
-                    <p style="margin:0;">
-                        <strong>Short version:</strong> We do not sell your personal data. We use standard analytics,
-                        crash logs,
-                        and (optionally) advertising/IAP services to run and improve the games. Some data is processed
-                        by trusted
-                        third parties like Google (AdMob / Google Play) based on your device settings and their
-                        policies.
-                    </p>
-                </div>
-
-                <h2 id="section-1">1. Who We Are</h2>
-                <p>
-                    <strong>ZAYNEXA GAME</strong> is an independent mobile game studio. Our products include mobile
-                    games
-                    distributed on platforms such as Google Play and a website that presents our studio and games.
-                </p>
-
-                <h2 id="section-2">2. Scope</h2>
-                <p>
-                    This policy applies to:
-                </p>
-                <ul>
-                    <li>Our mobile games and related services (“Apps”)</li>
-                    <li>Our website and pages that link to this policy (“Site”)</li>
-                </ul>
-
-                <h2 id="section-3">3. Information We Collect</h2>
-                <p>
-                    We collect only what is necessary to operate and improve our Apps and Site. Depending on the product
-                    and your
-                    device settings, we may collect:
-                </p>
-                <ul>
-                    <li><strong>Device information</strong> (device model, OS version, language, region/country, screen
-                        resolution)</li>
-                    <li><strong>App information</strong> (app version, install source, session duration, basic usage
-                        events)</li>
-                    <li><strong>Gameplay/Progress data</strong> (level progress, scores, unlocked items, settings) —
-                        usually stored locally on your device</li>
-                    <li><strong>Crash & diagnostics</strong> (crash logs, performance metrics) to fix bugs and improve
-                        stability</li>
-                    <li><strong>Advertising data</strong> (if ads are enabled): ad impressions, clicks, and measurement
-                        signals</li>
-                    <li><strong>Purchase information</strong> (if you buy something): purchase tokens/receipts and
-                        entitlement status via the store</li>
-                </ul>
-
-                <div class="callout">
-                    <p style="margin:0;">
-                        <strong>We do not collect</strong> your name, address, or direct personal identifiers unless you
-                        voluntarily
-                        contact us by email.
-                    </p>
-                </div>
-
-                <h2 id="section-4">4. How We Use Information</h2>
-                <p>
-                    We use information for legitimate purposes such as:
-                </p>
-                <ul>
-                    <li><strong>Operating the Apps</strong> (saving progress, applying settings, enabling features)</li>
-                    <li><strong>Improving gameplay</strong> (balancing, UX improvements, feature performance)</li>
-                    <li><strong>Fixing bugs</strong> (crash investigation, diagnostics, performance optimization)</li>
-                    <li><strong>Analytics</strong> (understanding which features are used and how to improve retention)
-                    </li>
-                    <li><strong>Advertising</strong> (showing ads, measuring performance) if ads are enabled</li>
-                    <li><strong>Purchases</strong> (verifying entitlements and delivering premium features) if IAPs
-                        exist</li>
-                </ul>
-
-                <h2 id="section-5">5. Third-Party Services</h2>
-                <p>
-                    Our Apps may integrate third-party services that process data under their own privacy policies.
-                    Common examples include:
-                </p>
-                <ul>
-                    <li><strong>Google Play Services</strong> (distribution, integrity checks, licensing, billing)</li>
-                    <li><strong>Google Play Billing</strong> (in-app purchases, subscriptions)</li>
-                    <li><strong>Google AdMob</strong> (advertising, ad measurement) — if ads are enabled</li>
-                    <li><strong>Analytics / Crash reporting</strong> (e.g., Google/Firebase or similar) — if enabled in
-                        the build</li>
-                </ul>
-
-                <p>
-                    These providers may collect identifiers such as Advertising ID (where applicable), device data, and
-                    event metrics to deliver their services. You can review their policies and manage privacy controls
-                    via your
-                    Google account and device settings.
-                </p>
-
-                <h2 id="section-6">6. Advertising (AdMob) Details</h2>
-                <p>
-                    If our games display ads, we may use Google AdMob. AdMob may use device identifiers and cookies (or
-                    similar
-                    technologies) to:
-                </p>
-                <ul>
-                    <li>Serve ads (including non-personalized ads)</li>
-                    <li>Measure ad performance (impressions, clicks)</li>
-                    <li>Prevent fraud and abuse</li>
-                </ul>
-                <p>
-                    You can typically control personalized advertising from your device settings (Google settings)
-                    and/or in your
-                    Google account. In some regions, consent prompts may be shown depending on legal requirements and ad
-                    settings.
-                </p>
-
-                <h2 id="section-7">7. In-App Purchases & Subscriptions</h2>
-                <p>
-                    Purchases are processed by the app store (e.g., Google Play). We do <strong>not</strong> store your
-                    payment
-                    card details. We may receive:
-                </p>
-                <ul>
-                    <li>Purchase confirmation / entitlement status (to unlock premium content)</li>
-                    <li>Purchase tokens/receipts (for verification and fraud prevention)</li>
-                </ul>
-
-                <h2 id="section-8">8. Data Retention</h2>
-                <p>
-                    We keep information only as long as necessary:
-                </p>
-                <ul>
-                    <li><strong>Local progress</strong>: stored on your device (unless you delete the app/data)</li>
-                    <li><strong>Diagnostics/analytics</strong>: retained for a reasonable period to analyze trends and
-                        fix issues</li>
-                    <li><strong>Purchase entitlements</strong>: retained as needed to restore premium access</li>
-                </ul>
-
-                <h2 id="section-9">9. Data Security</h2>
-                <p>
-                    We use reasonable technical and organizational measures to protect information from unauthorized
-                    access,
-                    loss, misuse, or alteration. However, no method of transmission or storage is 100% secure.
-                </p>
-
-                <h2 id="section-10">10. Children’s Privacy</h2>
-                <p>
-                    Our Apps are not intentionally directed to children under 13, and we do not knowingly collect
-                    personal data
-                    from children. If you believe a child has provided personal information, please contact us and we
-                    will take
-                    appropriate steps.
-                </p>
-
-                <h2 id="section-11">11. Your Rights & Choices</h2>
-                <p>
-                    Depending on your region, you may have rights to access, delete, or restrict processing of your
-                    data.
-                    Practical controls include:
-                </p>
-                <ul>
-                    <li>Adjusting device privacy settings (e.g., ads personalization)</li>
-                    <li>Resetting or limiting Advertising ID (where available)</li>
-                    <li>Uninstalling the app to remove locally stored progress</li>
-                    <li>Contacting us for support or privacy requests</li>
-                </ul>
-
-                <h2 id="section-12">12. International Transfers</h2>
-                <p>
-                    Third-party service providers may process data on servers located in different countries. When
-                    applicable,
-                    transfers are handled using appropriate safeguards required by law.
-                </p>
-
-                <h2 id="section-13">13. Changes to This Policy</h2>
-                <p>
-                    We may update this Privacy Policy to reflect changes in our products, services, or legal
-                    requirements.
-                    Updates will be posted on this page with a revised “Last updated” date.
-                </p>
-
-                <h2 id="section-14">14. Contact</h2>
-                <p>
-                    If you have questions or privacy requests, contact us:
-                </p>
-                <ul>
-                    <li>Email: <a href="mailto:zaynexagame@gmail.com">zaynexagame@gmail.com</a></li>
-                </ul>
-
-                <a class="back-top" href="#top" aria-label="Back to top">↑ Back to top</a>
-            </section>
-
-            <!-- TOC -->
-            <aside class="toc" aria-label="Table of contents">
-                <div class="toc-title">ON THIS PAGE</div>
-                <a href="#section-1">1. Who We Are</a>
-                <a href="#section-2">2. Scope</a>
-                <a href="#section-3">3. Information We Collect</a>
-                <a href="#section-4">4. How We Use Information</a>
-                <a href="#section-5">5. Third-Party Services</a>
-                <a href="#section-6">6. Advertising Details</a>
-                <a href="#section-7">7. In-App Purchases</a>
-                <a href="#section-8">8. Data Retention</a>
-                <a href="#section-9">9. Data Security</a>
-                <a href="#section-10">10. Children’s Privacy</a>
-                <a href="#section-11">11. Your Rights</a>
-                <a href="#section-12">12. Transfers</a>
-                <a href="#section-13">13. Changes</a>
-                <a href="#section-14">14. Contact</a>
-                <small>
-                    Tip: Keep this policy consistent with the data practices in your Google Play “Data safety” form.
-                </small>
-            </aside>
-        </div>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-inner">
-            <div>
-                <span class="brand-text">ZAYNEXA GAME</span>
-                <span class="muted"> © <span id="year"></span></span>
-            </div>
-            <div class="muted">
-                <a href="privacy.html">Privacy</a>
-                <span> | </span>
-                <a href="terms.html">Terms</a>
-                <span> | </span>
-                <a href="#top">Top</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // YEAR
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        // Mobile menu
-        const hamburger = document.getElementById("hamburger");
-        const mobileMenu = document.getElementById("mobileMenu");
-        hamburger?.addEventListener("click", () => mobileMenu.classList.toggle("show"));
-        mobileMenu?.querySelectorAll("a").forEach(a => {
-            a.addEventListener("click", () => mobileMenu.classList.remove("show"));
-        });
-
-        // Fade in
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(en => {
-                if (en.isIntersecting) en.target.classList.add("show");
-            });
-        }, { threshold: 0.05 });
-
-        document.querySelectorAll(".fade").forEach(el => io.observe(el));
-
-        // Stars
-        const canvas = document.getElementById("stars");
-        const ctx = canvas.getContext("2d");
-
-        let stars = [];
-        function setupStars() {
-            const dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1));
-            canvas.width = Math.floor(window.innerWidth * dpr);
-            canvas.height = Math.floor(window.innerHeight * dpr);
-            canvas.style.width = window.innerWidth + "px";
-            canvas.style.height = window.innerHeight + "px";
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const count = Math.min(220, Math.floor((window.innerWidth * window.innerHeight) / 14000));
-            stars = Array.from({ length: count }, () => ({
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                r: Math.random() * 1.4 + 0.2,
-                a: Math.random() * 0.55 + 0.15,
-                s: Math.random() * 0.22 + 0.05
-            }));
-        }
-
-        function drawStars() {
-            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-            const g = ctx.createRadialGradient(
-                window.innerWidth / 2, window.innerHeight / 3, 40,
-                window.innerWidth / 2, window.innerHeight / 3, Math.max(window.innerWidth, window.innerHeight)
-            );
-            g.addColorStop(0, "rgba(255,255,255,0.02)");
-            g.addColorStop(1, "rgba(0,0,0,0.26)");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-
-            for (const st of stars) {
-                st.y += st.s;
-                if (st.y > window.innerHeight + 8) st.y = -8;
-                ctx.globalAlpha = st.a;
-                ctx.beginPath();
-                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-                ctx.fillStyle = "white";
-                ctx.fill();
-            }
-
-            ctx.globalAlpha = 1;
-            requestAnimationFrame(drawStars);
-        }
-
-        window.addEventListener("resize", setupStars);
-        setupStars();
-        drawStars();
-    </script>
+<body class="" id="top">
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/img/logo.webp" width="512" height="512" alt=""><b>ZAYNEXA GAME</b></a>
+<nav><a href="index.html#games"><span lang="tr">Oyunlar</span><span lang="en">Games</span></a><a href="index.html#support"><span lang="tr">Destek</span><span lang="en">Support</span></a></nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button></div>
+</div></header>
+<main><article class="wrap legal" lang="tr"><h1>Gizlilik Politikası</h1>
+<p class="tarih">Son güncelleme: 26 Aralık 2026</p>
+<p>Bu politika, Google Play'de <b>Zaynexa Game</b> adıyla yayınlanan oyunlar ve bu web sitesi için geçerlidir:</p>
+<ul><li><b>ZX Block</b> (oyun içindeki adıyla <b>ZaynBlock</b>), paket adı com.zaynexa.zaynblock</li><li><b>Galaxy Raiders</b> (Google Play'de <b>Zaynexa game</b> adıyla), paket adı com.zaynexa.gameraiders</li></ul>
+<div class="ozet"><h2>Kısaca</h2><ul>
+<li>Hesap açman gerekmez. Oyuncu verisi tuttuğumuz bir sunucumuz yok.</li>
+<li>İlerlemen, oyuncu adın ve puanların telefonunda durur, bize gönderilmez.</li>
+<li>Reklamlar için Google AdMob, temel kullanım istatistikleri için Unity veri toplar.</li>
+<li>Kişisel verilerini para karşılığı satmayız. Reklam için hangi verilerin Google ile paylaşıldığı aşağıda yazıyor.</li></ul></div>
+<h2>Telefonunda kalan veriler</h2>
+<p>Oyunlar şunları yalnızca cihazına kaydeder:</p>
+<ul><li>Yazdığın oyuncu adı, seçtiğin profil resmi ve oyunun rastgele ürettiği oyuncu numarası</li><li>Puanlar, rekorlar, seviye, elmas ve benzeri oyun içi varlıklar, görevler, açtığın içerikler</li><li>Dil, ses ve diğer ayarlar; Galaxy Raiders'ta seçtiğin dile bağlı ülke kodu</li><li>ZX Block 2.5 ve Galaxy Raiders'ta destek formuna yazdığın mesajın bir kopyası</li></ul>
+<p>Telefonunda Google yedeklemesi açıksa Android bu kayıtları kendi Google hesabına yedekleyebilir. O yedeğe biz erişemeyiz.</p>
+<h2>Liderlik tablosu</h2>
+<p>Liderlik tablosu <b>hiçbir veri toplamaz ve göndermez</b>. ZX Block 2.5 ve Galaxy Raiders'taki ülke ve dünya sıralamalarında gördüğün diğer oyuncular gerçek kişiler değildir, oyun tarafından telefonunda oluşturulur. Senin adın ve puanın da yalnızca kendi ekranında görünür. ZaynBlock 3.0'da liderlik tablosu yoktur.</p>
+<h2>Kullanılan SDK'lar ve hizmetler</h2>
+<div class="tablo"><table><thead><tr><th>Hizmet</th><th>Hangi oyunda</th><th>Ne işler, ne için</th></tr></thead><tbody>
+<tr><td>Google Mobile Ads (AdMob)</td><td>İkisi de</td><td>IP adresi (yaklaşık konum tahmininde kullanılabilir), uygulama açılışı, dokunma ve video izleme gibi etkileşimler, çökme ve performans bilgisi, reklam kimliği ve uygulama grubu kimliği. Reklam, ölçüm ve sahteciliği önleme için toplanır ve Google ile paylaşılır.</td></tr>
+<tr><td>Google User Messaging Platform</td><td>ZaynBlock 3.0</td><td>Gereken bölgelerde reklam izni sorar ve seçimini saklar.</td></tr>
+<tr><td>Unity (oyun motorunun yerleşik istatistikleri)</td><td>İkisi de</td><td>Unity'nin oluşturduğu cihaz ve kullanıcı kimliği, oturum bilgisi, cihaz bilgisi ve IP adresinden yaklaşık konum. Kullanım istatistiği için. Oyunlarımız buna oyuncu adını, puanını ya da başka özel bir bilgi eklemez.</td></tr>
+<tr><td>Google Play Faturalandırma (Unity IAP ile)</td><td>İkisi de</td><td>Satın aldığın ürün ve satın alma kaydı. Ödemeyi Google alır, kart bilgilerini görmeyiz. Satın alma kaydını kendi sunucumuza göndermeyiz.</td></tr>
+<tr><td>Google Play Uygulama İçi Yorum</td><td>ZX Block / ZaynBlock</td><td>Google'ın puanlama penceresini açar. Verdiğin puan ve yorum Google Play'e gider.</td></tr>
+</tbody></table></div>
+<p>Galaxy Raiders paketinde Unity LevelPlay ve Unity Ads kitaplıkları da bulunur. Oyunun kodu bunları başlatmaz ve onlardan reklam göstermez.</p>
+<p>ZX Block / ZaynBlock açılışta güncelleme gerekip gerekmediğini anlamak için sitemizdeki küçük bir sürüm dosyasını okur. Bu istekte oyuncu bilgisi göndermeyiz.</p>
+<p>Hizmetlerin kendi politikaları: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity</a>. Bu şirketler verileri farklı ülkelerdeki sunucularında işleyebilir.</p>
+<h2>Reklam tercihlerin</h2>
+<ul><li>Android ayarlarındaki reklam bölümünden reklam kimliğini sıfırlayabilir ya da silebilirsin.</li><li>ZaynBlock 3.0'da bölgen için izin gerekiyorsa seçimini Ayarlar bölümünden sonradan değiştirebilirsin.</li></ul>
+<h2>Bize yazdığında</h2>
+<p>Destek düğmesi kendi e-posta uygulamanı açar, göndermeden önce metni görür ve değiştirebilirsin. E-postada mesajın, cihaz modelin, Android sürümün ve oyun sürümü bulunur; ZaynBlock 3.0 oyuncu numaranı da ekler. Bunları ve e-posta adresini yalnızca sana yanıt vermek ve sorunu çözmek için kullanırız.</p>
+<h2 id="sil">Verilerini silme</h2>
+<h3>Telefonundaki veriler</h3>
+<p>Android'de Ayarlar &gt; Uygulamalar bölümünden oyunu seç, Depolama altında verileri temizle ya da oyunu kaldır. <b>İlerlemen silinir ve bizde kopyası olmadığı için geri getiremeyiz.</b> Google yedeğin varsa onu Google hesabından ayrıca silmen gerekir.</p>
+<h3>Bizdeki veriler</h3>
+<p>Bizde yalnızca bize gönderdiğin e-postalar olabilir. Silinmesi için <a href="mailto:zaynexagame@gmail.com?subject=Veri%20silme%20talebi">zaynexagame@gmail.com</a> adresine, <b>yazıştığın e-posta adresinden</b>, "Veri silme talebi" konusuyla yaz ve oyunun adını belirt. Talebini en geç 30 gün içinde yerine getirip sana bildiririz.</p>
+<h3>Google ve Unity'deki veriler</h3>
+<p>Reklam kimliğini Android ayarlarından silebilirsin. Bu şirketlerin tuttuğu veriler için yukarıdaki politikalarında anlatılan yolları kullanabilirsin. Yardım gerekirse bize yaz.</p>
+<h2>Ne kadar saklarız</h2>
+<ul><li>Telefonundaki veriler, sen silene ya da oyunu kaldırana kadar kalır.</li><li>Destek e-postalarını, sen silinmesini istemezsen son yazışmadan sonra en fazla 12 ay saklarız.</li><li>Google ve Unity kendi saklama sürelerini uygular.</li></ul>
+<h2>Güvenlik</h2>
+<p>AdMob ve Unity, topladıkları verileri şifreli bağlantıyla aktardıklarını bildirir. Yine de hiçbir aktarım ya da saklama yöntemi yüzde yüz güvenli değildir.</p>
+<h2>Çocuklar</h2>
+<p>Oyunlarımız 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek kişisel bilgi istemeyiz. Bir çocuğun bize bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
+<h2>Haklarına dair</h2>
+<p>Yaşadığın yere göre verilerine erişme, düzeltme, silme ya da işlenmesine itiraz etme hakkın olabilir. Bunun için de aynı adrese yazabilirsin.</p>
+<h2>Bu web sitesi</h2>
+<p>Site çerez ya da ziyaretçi istatistiği kullanmaz. Dil seçimin yalnızca tarayıcında saklanır. Site GitHub Pages üzerinde barındırılır; GitHub, ziyaretçilerin IP adresini güvenlik için kaydedebilir (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub gizlilik bildirimi</a>).</p>
+<h2>Değişiklikler ve iletişim</h2>
+<p>Politika değişirse yeni metni bu sayfada, güncel tarihiyle yayınlarız. Sorular ve talepler için: Zaynexa Game, <a href="mailto:zaynexagame@gmail.com?subject=Gizlilik">zaynexagame@gmail.com</a></p></article><article class="wrap legal" lang="en"><h1>Privacy Policy</h1>
+<p class="tarih">Last updated: December 26, 2026</p>
+<p>This policy covers the games published on Google Play by <b>Zaynexa Game</b>, and this website:</p>
+<ul><li><b>ZX Block</b> (shown in the game as <b>ZaynBlock</b>), package name com.zaynexa.zaynblock</li><li><b>Galaxy Raiders</b> (listed on Google Play as <b>Zaynexa game</b>), package name com.zaynexa.gameraiders</li></ul>
+<div class="ozet"><h2>In short</h2><ul>
+<li>You don't need an account. We don't run a server that stores player data.</li>
+<li>Your progress, player name and scores stay on your phone and are not sent to us.</li>
+<li>Google AdMob collects data for ads, and Unity collects data for basic usage statistics.</li>
+<li>We don't sell your personal data for money. The data shared with Google for advertising is listed below.</li></ul></div>
+<h2>Data that stays on your phone</h2>
+<p>The games save these only on your device:</p>
+<ul><li>The player name you type, the profile picture you pick and a player number the game generates at random</li><li>Scores, records, level, gems and other in-game items, tasks, unlocked content</li><li>Language, sound and other settings; in Galaxy Raiders, a country code tied to the language you choose</li><li>In ZX Block 2.5 and Galaxy Raiders, a copy of the message you type in the support form</li></ul>
+<p>If Google backup is turned on, Android may back these up to your own Google account. We can't access that backup.</p>
+<h2>Leaderboard</h2>
+<p>The leaderboard <b>does not collect or send any data</b>. The other players you see in the country and world rankings of ZX Block 2.5 and Galaxy Raiders are not real people; the game creates them on your phone. Your own name and score are shown only on your screen. ZaynBlock 3.0 has no leaderboard.</p>
+<h2>SDKs and services we use</h2>
+<div class="tablo"><table><thead><tr><th>Service</th><th>Which game</th><th>What it processes and why</th></tr></thead><tbody>
+<tr><td>Google Mobile Ads (AdMob)</td><td>Both</td><td>IP address (which may be used to estimate general location), interactions such as app launches, taps and video views, crash and performance information, advertising ID and app set ID. Collected and shared with Google for advertising, analytics and fraud prevention.</td></tr>
+<tr><td>Google User Messaging Platform</td><td>ZaynBlock 3.0</td><td>Asks for ad consent in regions where it is required and stores your choice.</td></tr>
+<tr><td>Unity (statistics built into the game engine)</td><td>Both</td><td>A device and user identifier created by Unity, session information, device information, and approximate location based on IP address. Used for usage statistics. Our games do not add your player name, score or any other custom data to it.</td></tr>
+<tr><td>Google Play Billing (through Unity IAP)</td><td>Both</td><td>The product you buy and the purchase record. Google takes the payment and we never see your card details. We do not send the purchase record to a server of our own.</td></tr>
+<tr><td>Google Play In-App Review</td><td>ZX Block / ZaynBlock</td><td>Opens Google's rating window. Your rating and review go to Google Play.</td></tr>
+</tbody></table></div>
+<p>The Galaxy Raiders package also contains the Unity LevelPlay and Unity Ads libraries. The game's code does not start them or show ads from them.</p>
+<p>When it opens, ZX Block / ZaynBlock reads a small version file on our website to check whether an update is required. We send no player information with this request.</p>
+<p>The services' own policies: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity</a>. These companies may process data on servers in different countries.</p>
+<h2>Your ad choices</h2>
+<ul><li>You can reset or delete your advertising ID in the ads section of Android settings.</li><li>In ZaynBlock 3.0, if consent is required in your region, you can change your choice later in Settings.</li></ul>
+<h2>When you write to us</h2>
+<p>The support button opens your own email app, so you can see and edit the text before sending it. The email contains your message, device model, Android version and game version; ZaynBlock 3.0 also adds your player number. We use these and your email address only to reply to you and fix the problem.</p>
+<h2 id="delete">Deleting your data</h2>
+<h3>Data on your phone</h3>
+<p>In Android, open Settings &gt; Apps, choose the game and clear its data under Storage, or uninstall the game. <b>Your progress will be erased, and we can't restore it because we have no copy.</b> If you have a Google backup, you need to delete it separately from your Google account.</p>
+<h3>Data we hold</h3>
+<p>The only data we may hold is the email you sent us. To have it deleted, write to <a href="mailto:zaynexagame@gmail.com?subject=Data%20deletion%20request">zaynexagame@gmail.com</a> <b>from the email address you used</b>, with the subject "Data deletion request", and name the game. We will complete your request within 30 days and let you know.</p>
+<h3>Data held by Google and Unity</h3>
+<p>You can delete your advertising ID in Android settings. For data these companies hold, use the options described in their policies above. Write to us if you need help.</p>
+<h2>How long we keep data</h2>
+<ul><li>Data on your phone stays until you clear it or uninstall the game.</li><li>We keep support emails for up to 12 months after the last message, unless you ask us to delete them sooner.</li><li>Google and Unity apply their own retention periods.</li></ul>
+<h2>Security</h2>
+<p>AdMob and Unity state that the data they collect is encrypted in transit. Even so, no method of transmission or storage is completely secure.</p>
+<h2>Children</h2>
+<p>Our games are not directed to children under 13, and we do not knowingly ask them for personal information. If you believe a child has sent us information, write to us and we will delete it.</p>
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to access, correct or delete your data, or to object to its processing. You can use the same address for these requests.</p>
+<h2>This website</h2>
+<p>The site uses no cookies or visitor analytics. Your language choice is stored only in your browser. The site is hosted on GitHub Pages; GitHub may log visitors' IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>).</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will publish the new text on this page with a new date. Questions and requests: Zaynexa Game, <a href="mailto:zaynexagame@gmail.com?subject=Privacy">zaynexagame@gmail.com</a></p></article></main>
+<footer><div class="wrap"><span>© 2026 ZAYNEXA GAME</span><nav><a href="privacy.html"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a><a href="terms.html"><span lang="tr">Koşullar</span><span lang="en">Terms</span></a><a href="mailto:zaynexagame@gmail.com">zaynexagame@gmail.com</a></nav></div></footer>
+<script src="assets/js/site.js"></script>
 </body>
-
 </html>
